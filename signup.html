@@ -1,0 +1,210 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Signup</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"> -->
+  <script defer src="{{ url_for('static', filename='script.js') }}"></script>
+<!-- </head> -->
+<body>
+
+  <!-- Flash messages -->
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      <div class="flash-messages">
+        {% for category, message in messages %}
+          <div class="alert alert-{{ category }}">{{ message }}</div>
+        {% endfor %}
+      </div>
+    {% endif %}
+  {% endwith %}
+
+  <div class="signup-container">
+    <h2>Signup</h2>
+    <form action="{{ url_for('signup') }}" method="POST">
+
+      <label>User Name</label>
+      <input type="text" name="username" placeholder="User Name" required>
+
+      <label>Email</label>
+      <input type="email" name="email" placeholder="Email" required>
+
+      <label>Password</label>
+        <!-- <div class="password-field"> -->
+            <input type="password" id="password" name="password" placeholder="Password" required>
+            <!-- <img id="password_icon" 
+            alt="toggle password" class="toggle-password"
+            onclick="togglePassword('password','password_icon')"> -->
+        <!-- </div> -->
+
+
+
+      <label>Confirm Password</label>
+      <!-- <div class="password-field"> -->
+        <input type="password" id="confirm_password" name="confirm_password" placeholder="Confirm Password" required>
+        <!-- <img id="confirm_password_icon" 
+            alt="toggle password" class="toggle-password"
+            onclick="togglePassword('confirm_password','confirm_password_icon')"> -->
+        <!-- </div> -->
+
+      
+
+      <button type="submit">Signup</button>
+    </form>
+
+    <div class="social-signup">
+      <p>Or signup with</p>
+      <div class="social-buttons">
+        <button class="google">
+            <img src="{{ url_for('static', filename='image/google logo.jpg') }}" alt="google logo">
+        </button>
+        <button class="apple"><img src="{{ url_for('static', filename='image/apple logo.jpg') }}" alt="Logo">
+        </button>
+        <button class="facebook"><img src="{{ url_for('static', filename='image/facebook.jpg') }}" alt="Logo">
+        </button>
+      </div>
+    </div>
+  </div>
+
+  
+
+<style>
+  body {
+  font-family: Arial, sans-serif;
+  background: #5d8de1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+.signup-container {
+  background: #d6dcfa;
+  padding: 30px;
+  border-radius: 8px;
+  width: 350px;
+  height: 530px;
+  box-shadow: 0px 4px 8px rgba(0,0,0,0.2);
+}
+
+.signup-container h2 {
+  text-align: center;
+  color: #3366cc;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+}
+
+label {
+  margin-top: 10px;
+  font-size: 14px;
+  color: #3366cc;
+}
+
+input {
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  margin-top: 5px;
+}
+
+.password-field {
+  position: relative;
+}
+
+
+.toggle-password {
+  position: absolute;
+  right: 10px;
+  top: 12px;
+  cursor: pointer;
+}
+
+button {
+  margin-top: 20px;
+  padding: 12px;
+  background: #5d8de1;
+  border: none;
+  color: white;
+  font-weight: bold;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #4a73c0;
+}
+.social-signup {
+  text-align: center;
+  margin-top: 20px;
+}
+
+.social-signup p {
+  font-size: 14px;
+  color: #444;
+  margin: 20px 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.social-signup p::before,
+.social-signup p::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.5);
+}
+
+.social-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  position: static; 
+}
+
+.social-buttons button {
+  width: 80px;
+  height: 60px;
+  border: none;
+  outline: none;
+  border-radius: 8px; 
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.social-buttons button img {
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+}
+
+/* Hover Effect */
+.social-buttons button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0px 4px 10px rgba(0,0,0,0.2);
+}
+
+.toggle-password {
+  width: 22px;
+  height: 22px;
+  cursor: pointer;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.toggle-password.toggled {
+  transform: rotate(180deg);  /* rotate eye */
+  opacity: 0.5;              /* faded like crossed */
+}
+
+</style>  
+</body>
+</html>

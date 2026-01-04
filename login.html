@@ -1,0 +1,219 @@
+<script defer src="{{ url_for('static', filename='script1.js') }}"></script>
+<body>
+
+     {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      <div class="flash-messages">
+        {% for category, message in messages %}
+          <div class="alert alert-{{ category }}">{{ message }}</div>
+        {% endfor %}
+      </div>
+    {% endif %}
+  {% endwith %}
+
+
+    <div class="login-container">
+    <div class="login-box">
+      <h2>Login</h2>
+      <form method="POST" action="/login">
+        <label for="email">Email</label>
+        <input type="email" name="email" placeholder="Email" required>
+
+        <label for="password">Password</label>
+        <div class="password-container">
+          <input type="password" name="password" id="password" placeholder="Password" required>
+          <!-- <span class="toggle-password" onclick="togglePassword()">👁️</span> -->
+        </div>
+
+        <div class="remember-me">
+          <input type="checkbox" name="remember" id="remember">
+          <label for="remember">Remember Me</label>
+        </div>
+
+        <button type="submit" class="btn">Login</button>
+      </form>
+
+      <div class="divider">
+        <hr><span>or login with</span><hr>
+        <div class="social-buttons">
+        <button class="google">
+            <img src="{{ url_for('static', filename='image/google logo.jpg') }}" alt="google logo">
+        </button>
+        <button class="apple"><img src="{{ url_for('static', filename='image/apple logo.jpg') }}" alt="Logo">
+        </button>
+        <button class="facebook"><img src="{{ url_for('static', filename='image/facebook.jpg') }}" alt="Logo">
+        </button>
+      </div>
+    </div>
+</body>
+
+<style>
+    /* Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Body */
+body {
+  background-color: #4a64a7; 
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+/* Login Container */
+.login-container {
+  background-color: #4a64a7;
+  padding: 40px;
+  border-radius: 10px;
+  text-align: center;
+  width: 100%;
+  max-width: 400px;
+}
+
+/* Box inside */
+.login-box {
+  background-color: #c8c9f1;
+  padding: 30px;
+  border-radius: 6px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+.login-box h2 {
+  color: #3552a0;
+  margin-bottom: 20px;
+  font-size: 26px;
+}
+
+/* Labels */
+.login-box label {
+  display: block;
+  text-align: left;
+  font-size: 14px;
+  font-weight: bold;
+  margin: 10px 0 5px;
+  color: #3552a0;
+}
+
+/* Inputs */
+.login-box input[type="email"],
+.login-box input[type="password"] {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  outline: none;
+  margin-bottom: 10px;
+}
+
+/* Password container */
+.password-container {
+  position: relative;
+}
+
+.password-container input {
+  padding-right: 40px;
+}
+
+.toggle-password {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  cursor: pointer;
+  font-size: 16px;
+}
+
+/* Remember Me */
+.remember-me {
+  display: flex;
+  align-items: center;
+  font-size: 14px;
+  color: #3552a0;
+  margin-bottom: 15px;
+}
+
+.remember-me input {
+  margin-right: 6px;
+}
+
+/* Login Button */
+.btn {
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-radius: 4px;
+  background-color: #3a4d89;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.btn:hover {
+  background-color: #2d3a70;
+}
+
+/* Divider */
+.divider {
+  text-align: center;
+  margin-top: 20px ;
+}
+
+/*.divider hr {
+  flex: 1;
+  border: none;
+  height: 1px;
+  background-color: #aaa;
+}*/
+
+.divider span {
+  margin: 12px 0;
+  color: #444;
+  font-size: 14px;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  
+  display: flex;
+}
+
+
+/* Social Buttons */
+.social-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin-top: 10px;
+}
+
+.social-buttons button {
+  width: 60px;
+  height: 50px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  background-color: white;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+  transition: transform 0.2s ease;
+}
+
+.social-buttons button img {
+  width: 25px;
+  height: 25px;
+}
+
+.social-buttons button:hover {
+  transform: scale(1.05);
+}
+
+/* Click animation (from JS) */
+.social-buttons button.clicked {
+  transform: scale(0.9);
+}
+
+</style>

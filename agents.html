@@ -1,0 +1,285 @@
+<script defer src="{{ url_for('static', filename='script4.js') }}"></script>
+<body>
+    <div class="container">
+
+        <!-- Realtor Card 1 -->
+        <div class="card">
+            <div class="card-image">
+                <img src="{{ url_for('static', filename='image/Sabrina Young.jpg') }}" alt="Sabrina Young">
+            </div>
+            <div class="card-content">
+                <h3>Sabrina Young</h3>
+                <p class="title">Senior Realtor</p>
+                <p class="area">Service Areas: Kawasoti,Nawalparasi</p>
+
+                <div class="actions">
+                    <button class="email" onclick="openEmailForm('Sabrina Young')">Send Email</button>
+                    <button class="call" onclick="showContact('Sabrina Young', '+977-9800000000')">Call</button>
+                </div>
+                <div class="see-more">
+                    <button>See More</button>
+                </div>
+                <div class="email-form hidden">
+            <form method="POST" action="/send_email">
+                <input type="text" name="name" placeholder="Your Name" required>
+                <input type="email" name="email" placeholder="Your Email" required>
+                <textarea name="message" placeholder="Write your message here..." required></textarea>
+                <button type="submit">Send</button>
+           </form>
+        </div>
+
+        <!-- Hidden Contact Info -->
+        <div class="contact-info hidden"></div>
+            </div>
+        </div>
+
+        <!-- Realtor Card 2 -->
+        <div class="card">
+            <div class="card-image1">
+                <img src="{{ url_for('static', filename='image/Sahara Kim.jpg') }}" alt="Sahara Kim">
+            </div>
+            <div class="card-content">
+                <h3>Sahara Kim</h3>
+                <p class="title">Senior Realtor</p>
+                <p class="area">Service Areas: Bharatpur,Chitwan</p>
+
+                <div class="actions">
+                     <button class="email" onclick="openEmailForm('Sahara Kim')">Send Email</button>
+                    <button class="call" onclick="showContact('Sahara Kim', '+977-9800000000')">Call</button>
+                </div>
+                <div class="see-more">
+                    <button>See More</button>
+                </div>
+                 <div class="email-form hidden">
+            <form method="POST" action="/send_email">
+                <input type="text" name="name" placeholder="Your Name" required>
+                <input type="email" name="email" placeholder="Your Email" required>
+                <textarea name="message" placeholder="Write your message here..." required></textarea>
+                <button type="submit">Send</button>
+           </form>
+        </div>
+
+        <!-- Hidden Contact Info -->
+        <div class="contact-info hidden"></div>
+            </div>
+        </div>
+
+        <!-- Realtor Card 3 -->
+        <div class="card">
+            <div class="card-image2">
+                <img src="{{ url_for('static', filename='image/Samuel Mark.jpg') }}" alt="Samuel Mark">
+            </div>
+            <div class="card-content">
+                <h3>Samuel Mark</h3>
+                <p class="title">Senior Realtor</p>
+                <p class="area">Service Areas: Bharatpur,Chitwan</p>
+
+                <div class="actions">
+                     <button class="email" onclick="openEmailForm('Samuel Mark')">Send Email</button>
+                    <button class="call" onclick="showContact('Samuel Mark', '+977-9800000000')">Call</button>
+                </div>
+                <div class="see-more">
+                    <button>See More</button>
+                </div>
+                 <div class="email-form hidden">
+            <form method="POST" action="/send_email">
+                <input type="text" name="name" placeholder="Your Name" required>
+                <input type="email" name="email" placeholder="Your Email" required>
+                <textarea name="message" placeholder="Write your message here..." required></textarea>
+                <button type="submit">Send</button>
+           </form>
+        </div>
+
+        <!-- Hidden Contact Info -->
+        <div class="contact-info hidden"></div>
+            </div>
+        </div>
+
+    </div>
+</body>
+
+
+
+
+<style>
+    body {
+    font-family: Arial, sans-serif;
+    background: #f8f9fa;
+    margin: 0;
+    padding: 20px;
+}
+
+.container {
+    display: flex;
+    flex-direction: row;   /* arrange cards in a row */
+    gap: 20px;
+    justify-content: center; /* center the row */
+    flex-wrap: wrap;  /* allow wrapping on small screens */
+    max-width: 1200px;
+    margin: auto;
+    padding: 60px;
+}
+
+.card {
+    display: flex;
+    flex-direction: column;   /* image on top, text below */
+    align-items: center;
+    background: #e9f1ff;
+    border-radius: 10px;
+    padding: 30px;
+    box-shadow: 0px 3px 6px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    cursor: pointer;
+    width: 280px;  /* fixed width for consistency */
+}
+
+.card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0px 6px 15px rgba(0,0,0,0.2);
+}
+
+.card-image img {
+    width: 150px;
+    height: 200px;
+    border-radius: 8px;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.card:hover .card-image img {
+    transform: scale(1.05);
+}
+
+.card-image1 img {
+    width: 150px;
+    height: 200px;
+    border-radius: 8px;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.card:hover .card-image1 img {
+    transform: scale(1.05);
+}
+
+.card-image2 img {
+    width: 100%;
+    height: 200px;
+    border-radius: 8px;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.card:hover .card-image2 img {
+    transform: scale(1.05);
+}
+
+.card-content {
+    width: 100%;
+    text-align: left;
+    margin-top: 10px;
+}
+
+.card-content h3 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.card-content .title {
+    font-size: 14px;
+    color: #555;
+    margin: 5px 0;
+}
+
+.card-content .area {
+    font-size: 14px;
+    margin: 10px 0;
+}
+
+.actions {
+    margin: 10px 0;
+}
+
+.actions button {
+    background: #3578f6;
+    color: white;
+    border: none;
+    padding: 8px 15px;
+    margin-right: 8px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: background 0.3s ease, transform 0.2s ease;
+}
+
+.actions button:hover {
+    background: #1d5bd8;
+    transform: scale(1.05);
+}
+
+.actions button.call {
+    background: #6c757d;
+}
+
+.actions button.call:hover {
+    background: #555d66;
+}
+
+.see-more {
+    text-align: right;
+    margin-top: 5px;
+    width: 100%;
+}
+
+.see-more button {
+    background: #3578f6;
+    color: white;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 5px;
+    font-size: 12px;
+    cursor: pointer;
+    transition: background 0.3s ease, transform 0.2s ease;
+}
+
+.see-more button:hover {
+    background: #1d5bd8;
+    transform: scale(1.05);
+}
+.hidden {
+    display: none;
+}
+
+.email-form, .contact-info {
+    margin-top: 10px;
+    padding: 10px;
+    background: #fff;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+}
+
+.email-form input, .email-form textarea {
+    width: 100%;
+    padding: 8px;
+    margin: 5px 0;
+    border: 1px solid #aaa;
+    border-radius: 5px;
+}
+
+.email-form button {
+    background: #3578f6;
+    color: white;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.contact-info {
+    font-size: 14px;
+    color: #333;
+}
+
+
+</style>

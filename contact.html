@@ -1,0 +1,257 @@
+<script defer src="{{ url_for('static', filename='script3.js') }}"></script>
+<body>
+    <body>
+    <div class="contact-container">
+        <div class="header">
+            <h2>Contact Us</h2>
+            <p>We offer unique properties suitable for any kind of comfort</p>
+        </div>
+
+        <form method="POST" action="/contact" class="contact-form">
+            <p>This form is customized and designed to work for any kind of comfort</p>
+
+            <div class="form-row">
+                 <div>
+                    <label for="first_name">First Name</label>
+                    <input type="text" name="first_name" placeholder="First Name" required>
+                </div>
+                <div>
+                    <label for="last_name">Last Name</label>
+                    <input type="text" name="last_name" placeholder="Last Name" required>
+                </div>
+            </div>
+            <label for="email">Email</label>
+            <input type="email" name="email" placeholder="Email" required>
+
+            <label for="message">Message</label>
+            <textarea name="message" placeholder="Message" required></textarea>
+
+            <button type="submit">Submit</button>
+        </form>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+          {% if messages %}
+            <div class="flash-messages">
+              {% for category, message in messages %}
+                <p class="{{ category }}">{{ message }}</p>
+              {% endfor %}
+            </div>
+          {% endif %}
+        {% endwith %}
+
+        <div class="info-section">
+            <div class="info-box">
+                <h4>Need help on searching on Estatelink ??</h4>
+                <p>If you forgot your password or want to change your preferences, use the link below:</p>
+                <ul>
+                    <li>Lost your password?</li>
+                    <li>Estatelink Preferences</li>
+                </ul>
+                <h4>Contact Us</h4>
+                <p>To contact Estatelink, please select of interest below:</p>
+                <ul>
+                    <li>Buyers</li>
+                    <li>Renters</li>
+                    <li>General Inquiries</li>
+                    <li>Account/password questions</li>
+                    <li>Billing questions</li>
+                    <li>Customer support</li>
+                </ul>
+            </div>
+
+            <div class="right-column">
+                <div class="info-box1">
+                    <h4>For all Press inquiries please contact:</h4>
+                    <p><b>Tulasi Rana Magar</b><br>Public Relation Associated<br> Nepal</p>
+                    <p><b>Shisam Khadka</b><br>Regional PR Manager<br> Bharatpur-3, Chitwan</p>
+                </div>
+
+                <div class="info-box2">
+                    <h4>Corporate Headquarters</h4>
+                    <p>Bharatpur, Nepal</p>
+                </div>
+            </div>
+        </div>    
+    </div>
+</body>
+
+
+<style>
+    body {
+    font-family: Arial, sans-serif;
+    background: #7da6eb;
+    margin: 0;
+    padding: 30px;
+    display: flex;
+    justify-content: center;
+}
+
+.contact-container {
+    max-width: 500px;
+    width: 100%;
+}
+
+
+.header h2 {
+    background: #ffffff;
+    padding: 18px;
+    border-radius: 6px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    margin-bottom: 18px;
+    font-size: 30px;
+    font-weight: bold;
+}
+
+.header p {
+    margin: 5px 0 0;
+    font-size: 13px;
+    color: #333;
+}
+
+
+.contact-form {
+    background: #ffffff;
+    padding: 20px;
+    border-radius: 6px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    margin-bottom: 25px;
+}
+
+.contact-form p {
+    font-size: 12px;
+    margin-bottom: 18px;
+    color: #333;
+}
+
+
+.contact-form label {
+    display: block;
+    font-weight: bold;
+    margin: 8px 0 4px;
+    color: #222;
+}
+
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+.form-row div {
+    display: flex;
+    flex-direction: column;
+}
+
+
+.contact-form input,
+.contact-form textarea {
+    width: 100%;
+    padding: 10px;
+    border: none;
+    border-radius: 4px;
+    font-size: 13px;
+    outline: none;
+    box-sizing: border-box;
+    background-color: #4a73db; 
+    color: white; 
+}
+
+.contact-form input::placeholder,
+.contact-form textarea::placeholder {
+    color: #e2e2e2;
+}
+
+.contact-form textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+.contact-form button {
+    margin-top: 15px;
+    background: #4a73db;
+    color: white;
+    border: none;
+    padding: 12px;
+    border-radius: 4px;
+    cursor: pointer;
+    width: 100%;
+    font-size: 15px;
+    font-weight: bold;
+    transition: background 0.2s ease-in-out;
+}
+
+.contact-form button:hover {
+    background: #365bb5;
+}
+.flash-messages {
+    margin: 10px 0;
+    text-align: center;
+}
+
+.flash-messages p.success {
+    background: #d1f0d1;
+    color: #146c14;
+    padding: 8px;
+    border-radius: 4px;
+    font-size: 13px;
+}
+
+.info-section {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 20px;
+    align-items: stretch; 
+}
+
+.info-box {
+    background: #ffffff;
+    border-radius: 6px;
+    padding: 15px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    font-size: 13px;
+    color: #333;
+}
+
+.right-column {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.info-box1,
+.info-box2 {
+    background: #ffffff;
+    border-radius: 6px;
+    padding: 15px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    font-size: 13px;
+    color: #333;
+    flex: 1; 
+}
+
+
+.info-box h4,
+.info-box1 h4,
+.info-box2 h4 {
+    margin: 0 0 10px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.info-box p,
+.info-box1 p,
+.info-box2 p {
+    margin: 6px 0;
+}
+
+.info-box ul {
+    margin: 0;
+    padding-left: 18px;
+}
+
+.info-box ul li {
+    font-size: 12px;
+    margin-bottom: 4px;
+}
+
+</style>
